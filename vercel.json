@@ -22,6 +22,10 @@
     { "source": "/en/therapy-for-expats", "destination": "/therapy-for-expats-en.html" },
     { "source": "/en/online-therapy", "destination": "/online-therapy-en.html" },
     { "source": "/en/english-speaking-therapist-spain", "destination": "/english-speaking-therapist-spain-en.html" },
-    { "source": "/en/anxiety-therapy", "destination": "/anxiety-therapy-en.html" }
+    { "source": "/en/anxiety-therapy", "destination": "/anxiety-therapy-en.html" },
+    { "source": "/en/act-therapy-expats", "destination": "/act-therapy-expats-en.html" },
+    { "source": "/en/loneliness-therapy-expats", "destination": "/loneliness-therapy-expats-en.html" },
+    { "source": "/en/overthinking-therapy-expats", "destination": "/overthinking-therapy-expats-en.html" },
+    { "source": "/en/procrastination-therapy-expats", "destination": "/procrastination-therapy-expats-en.html" }
   ]
 }
