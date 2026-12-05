@@ -1622,11 +1622,23 @@
     .affiliation-logo:hover img {
       filter: brightness(1.05) contrast(1.02);
     }
+    /* Logo con insignia superpuesta (It's Complicated "Verified") */
+    .affiliation-slot { display: inline-flex; align-items: center; justify-content: center; }
+    .affiliation-badged { position: relative; display: inline-flex; }
+    .affiliation-badged .itscomplicated-badge {
+      position: absolute; top: -8px; right: -20px; z-index: 2;
+      filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.35));
+    }
     @media (max-width: 680px) {
       .footer-affiliations { gap: 16px; width: 100%; }
-      .affiliation-logo {
+      .affiliation-logo,
+      .affiliation-slot {
         flex-basis: calc(50% - 8px); min-width: 0;
       }
+      .affiliation-slot .affiliation-badged,
+      .affiliation-slot .affiliation-logo { flex-basis: auto; max-width: 100%; }
+      .affiliation-slot .affiliation-logo img { max-width: 100%; height: auto; max-height: 40px; }
+      .affiliation-badged .itscomplicated-badge { top: -14px; right: -4px; }
     }
     @media (min-width: 901px) {
       .hero > div:has(.affiliations-label) {
@@ -1635,6 +1647,7 @@
       }
     }
   </style>
+  <script async src="https://complicated.life/api/embed/health-psychologist-ivan-waisman/badge"></script>
 </head>
 <body>
 
@@ -1870,11 +1883,18 @@
              class="affiliation-logo" title="FEPRA">
             <img src="./media/logos/fepra-logo.png" alt="FEPRA" height="40" loading="lazy" />
           </a>
-          <a href="https://complicated.life/ivanwaisman" target="_blank" rel="noopener noreferrer"
-             aria-label="Miembro de It's Complicated"
-             class="affiliation-logo" title="It's Complicated">
-            <img src="./media/logos/its-complicated-logo.png" alt="It's Complicated" height="26" loading="lazy" />
-          </a>
+          <!-- La insignia "Verified" no puede ir dentro del <a> del logo (sería un enlace dentro de otro):
+               va de hermana, anclada a la esquina superior derecha del logo. -->
+          <span class="affiliation-slot">
+            <span class="affiliation-badged">
+              <a href="https://complicated.life/ivanwaisman" target="_blank" rel="noopener noreferrer"
+                 aria-label="Miembro de It's Complicated"
+                 class="affiliation-logo" title="It's Complicated">
+                <img src="./media/logos/its-complicated-logo.png" alt="It's Complicated" height="26" loading="lazy" />
+              </a>
+              <div class="itscomplicated-badge" data-profile="health-psychologist-ivan-waisman" data-variant="verified" data-theme="brand" data-width="74"></div>
+            </span>
+          </span>
           <a href="https://www.sendapsicoterapia.com.ar/" target="_blank" rel="noopener"
              aria-label="Senda Psicoterapia - espacio de psicoterapia basada en evidencia que cofundé"
              class="affiliation-logo" title="Senda Psicoterapia">
