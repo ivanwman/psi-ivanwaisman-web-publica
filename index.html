@@ -1595,6 +1595,74 @@
       box-shadow: 0 0 0 1px rgba(35, 30, 26, 0.3), 0 2px 6px rgba(35, 30, 26, 0.18);
     }
 
+    /* ── MENÚ EN INGLÉS ──
+       La bandera sigue siendo la puerta al sitio en inglés, ahora dentro de una píldora como el botón de Instagram.
+       El botón solo abre y cierra el menú (igual en compu y celular); el menú tiene las páginas en inglés como
+       enlaces <a href> normales en el HTML, que Google sigue aunque el menú esté cerrado. */
+    #home > #nav { z-index: 5; } /* #home > * pone el nav y el hero en la misma capa; así el panel abre por encima del hero (igual que #casoModal) */
+    /* "Conocé mi voz" vive fuera de #home, por encima de todo: mientras el menú está abierto se oculta, y vuelve al cerrarlo. */
+    body:has(.lang-menu.open) #voiceNotif { opacity: 0 !important; visibility: hidden !important; pointer-events: none; }
+    .lang-menu { position: relative; display: flex; align-items: center; }
+    .lang-pill {
+      height: 36px; display: inline-flex; align-items: center; gap: 8px;
+      padding: 0 12px 0 10px; border-radius: 999px; cursor: pointer;
+      border: 1px solid var(--border); background: rgba(255,255,255,0.38);
+      color: var(--muted); font: inherit; white-space: nowrap;
+      font-size: 13px; font-weight: 600; letter-spacing: 0.04em;
+      transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.1s ease-out;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .lang-pill .lang-flags svg { width: 20px; height: 13px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(35,30,26,0.18); }
+    .lang-pill #langFlagsEs svg { width: 18px; height: 12px; }
+    .lang-pill .lp-chev { opacity: .7; transition: transform .28s cubic-bezier(0.2, 0, 0, 1); }
+    .lang-pill .lp-text-short { display: none; }
+    .lang-pill:hover, .lang-menu.open .lang-pill {
+      background: rgba(184,134,86,0.14); border-color: var(--accent); color: var(--accent-strong); }
+    .lang-pill:active { transform: scale(0.96); }
+    .lang-pill:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .lang-menu.open .lp-chev { transform: rotate(180deg); }
+    .lang-panel {
+      position: absolute; right: 0; top: calc(100% + 12px); width: 280px; z-index: 300;
+      background: #fffcf8; border: 1px solid var(--border); border-radius: 14px;
+      box-shadow: 0 24px 56px rgba(83,56,34,0.16), 0 2px 6px rgba(83,56,34,0.06);
+      padding: 16px 10px 10px; text-align: left;
+      transform-origin: top right;
+      opacity: 0; visibility: hidden; transform: translateY(-4px) scale(0.96);
+      transition: opacity .18s cubic-bezier(0.2, 0, 0, 1), transform .24s cubic-bezier(0.2, 0, 0, 1), visibility .24s;
+    }
+    .lang-menu.open .lang-panel { opacity: 1; visibility: visible; transform: none; }
+    .lp-title { display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 600;
+      font-size: 21px; line-height: 1.1; color: var(--text); text-decoration: none;
+      margin: 0 0 6px; padding: 8px 12px 10px; border-radius: 9px; transition: background .15s, color .15s; }
+    .lp-title .lp-arrow { color: var(--accent); transition: transform .2s cubic-bezier(0.2, 0, 0, 1); flex-shrink: 0; }
+    .lp-title:hover, .lp-title:focus-visible { background: var(--accent-soft); color: var(--accent-strong); outline: none; }
+    .lp-title:hover .lp-arrow { transform: translateX(3px); }
+    .lp-links { border-top: 1px solid rgba(110,83,59,0.10); padding-top: 6px; }
+    .lp-links { display: grid; grid-template-columns: 1fr; gap: 2px; }
+    .lp-links a { display: block; padding: 9px 12px; border-radius: 9px; font-size: 14px; color: var(--text);
+      text-decoration: none; transition: background .15s, color .15s; }
+    .lp-links a:hover, .lp-links a:focus-visible { background: var(--accent-soft); color: var(--accent-strong); outline: none; }
+    .lp-links a:active { background: rgba(184,134,86,0.2); }
+    @media (max-width: 560px) {
+      .lang-pill { padding: 0 9px 0 8px; gap: 6px; }
+      .lang-pill .lp-text { display: none; }
+      .lang-pill .lp-text-short { display: inline; }
+      .lang-panel { position: fixed; left: 14px; right: 14px; top: 64px; width: auto; }
+      .lp-links a { padding: 11px 12px; font-size: 15px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .lang-panel { transform: none; transition: opacity .15s ease, visibility .15s; }
+      .lang-pill, .lang-pill .lp-chev { transition: none; }
+    }
+    .c-item p.c-en { margin-top: 8px; }
+    @media (max-width: 560px) {
+      .lang-pill { padding: 0 9px 0 8px; gap: 6px; }
+      .lang-pill .lp-text { display: none; }
+      .lang-pill .lp-text-short { display: inline; }
+      .lang-panel { position: fixed; left: 14px; right: 14px; top: 64px; width: auto; }
+    }
+
     /* ── FOOTER AFFILIATIONS ── */
     .affiliations-label {
       font-family: 'Luxurious Script', serif; font-size: clamp(38px, 5.6vw, 56px);
@@ -1779,8 +1847,9 @@
             <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
           </svg>
         </a>
-        <button type="button" class="lang-toggle" id="langToggle" data-next="en"
-                aria-label="Switch to English" title="Switch to English">
+        <div class="lang-menu" id="langMenu">
+          <button type="button" class="lang-pill" id="langToggle" data-next="en"
+             aria-label="Switch to English" title="Switch to English" aria-haspopup="true" aria-expanded="false" aria-controls="langPanel">
           <span class="lang-flags" id="langFlagsEn" aria-hidden="true">
             <svg viewBox="0 0 60 40" role="img">
               <clipPath id="ukEdge"><path d="M0 0h60v40H0z"/></clipPath>
@@ -1805,7 +1874,19 @@
               <circle cx="30" cy="20" r="4.2" fill="#f6b40e"/>
             </svg>
           </span>
-        </button>
+        <span class="lp-text">English</span><span class="lp-text-short">EN</span><svg class="lp-chev" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="lang-panel" id="langPanel" lang="en">
+            <a class="lp-title" href="/en" hreflang="en">Therapy in English <svg class="lp-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <div class="lp-links">
+              <a href="/en/online-therapy" hreflang="en">Online therapy</a>
+              <a href="/en/therapy-for-expats" hreflang="en">Therapy for expats</a>
+              <a href="/en/english-speaking-therapist-spain" hreflang="en">Therapy in English across Spain</a>
+              <a href="/en/anxiety-therapy" hreflang="en">Anxiety</a>
+              <a href="/en/self-esteem-therapy" hreflang="en">Self-esteem and perfectionism</a>
+              <a href="/en/overthinking-therapy-expats" hreflang="en">Overthinking</a>
+            </div>
+          </div>
+        </div>
       </div>
     </nav>
 
@@ -2070,6 +2151,7 @@
           <div class="c-item">
             <div class="c-badge" id="virtualBadge">Todo el mundo</div>
             <p id="virtualDesc">Sesiones online, estés donde estés.</p>
+            <p class="c-en">En inglés, para quienes viven en España: <a href="/en/online-therapy" hreflang="en" lang="en">online therapy</a> · <a href="/en/therapy-for-expats" hreflang="en" lang="en">therapy for expats</a> · <a href="/en/english-speaking-therapist-spain" hreflang="en" lang="en">therapy in English across Spain</a></p>
           </div>
           <div class="c-item">
             <div class="c-badge" id="inPersonBadge">Bariloche, Patagonia</div>
@@ -3059,11 +3141,25 @@
       }
 
       var langBtn = document.getElementById('langToggle');
-      if (langBtn) langBtn.addEventListener('click', function() {
-        // The flag goes to the other language's own page (/ or /en), not an in-place translation (Iván, 20 Nov 2026).
-        var to = langBtn.dataset.next === 'es' ? 'es' : 'en';
-        try { localStorage.setItem('psi_lang', to); } catch(e) {}
-        location.href = to === 'en' ? '/en' : '/';
+      var langMenu = document.getElementById('langMenu');
+      function setLangMenu(open) {
+        if (!langMenu || !langBtn) return;
+        langMenu.classList.toggle('open', open);
+        langBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+      // El botón de la bandera abre y cierra el menú en inglés (en compu y en celular); las páginas son enlaces del menú.
+      if (langBtn) langBtn.addEventListener('click', function(ev) {
+        ev.stopPropagation();
+        setLangMenu(!langMenu.classList.contains('open'));
+      });
+      if (langMenu) langMenu.querySelectorAll('.lang-panel a').forEach(function(a) {
+        a.addEventListener('click', function() { try { localStorage.setItem('psi_lang', 'en'); } catch(e) {} setLangMenu(false); });
+      });
+      document.addEventListener('click', function(ev) {
+        if (langMenu && langMenu.classList.contains('open') && !langMenu.contains(ev.target)) setLangMenu(false);
+      });
+      document.addEventListener('keydown', function(ev) {
+        if (ev.key === 'Escape' && langMenu && langMenu.classList.contains('open')) { setLangMenu(false); langBtn.focus(); }
       });
       window.addEventListener('pointerdown', primeAudioFromGesture, { passive: true });
       window.addEventListener('mousedown', primeAudioFromGesture, { passive: true });
