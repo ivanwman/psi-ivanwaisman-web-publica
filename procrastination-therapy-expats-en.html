@@ -214,6 +214,23 @@
     .nav-licencias a:hover,
     .nav-licencias a:focus-visible { color: var(--text); border-bottom-color: currentColor; }
     .nav-licencias .sep { opacity: 0.45; }
+    /* About and Contact (16 Dec 2026, Manuel): on the right beside Your Portal, in its style; on phones under his name */
+    .nav-page-link { font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: 0.04em;
+      text-decoration: none; padding: 7px 10px; border-radius: 8px; white-space: nowrap;
+      transition: color 0.18s, background 0.18s; }
+    .nav-page-link:hover, .nav-page-link:focus-visible { color: var(--text); background: rgba(255,255,255,0.48); }
+    .nav-page-link[aria-current="page"] { color: var(--text); }
+    .nav-page-sep { color: var(--muted); opacity: 0.45; font-size: 13px; margin: 0 -4px; }
+    .nav-pages { display: none; }
+    @media (max-width: 560px) {
+      .nav-page-link, .nav-page-sep { display: none; }
+      .nav-brand { flex-direction: column; align-items: flex-start; gap: 3px; flex-shrink: 1; min-width: 0; }
+      .nav-pages { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; letter-spacing: 0.04em; font-weight: 600; color: var(--text); }
+      .nav-pages .sep { opacity: 0.45; color: var(--muted); }
+      .nav-pages a { color: inherit; text-decoration: none; border-bottom: 1px solid transparent; }
+      .nav-pages a[aria-current="page"] { border-bottom-color: currentColor; }
+    }
+    /* end About and Contact */
     .nav-dot {
       width: 9px; height: 9px; border-radius: 50%;
       background: var(--accent); box-shadow: 0 0 0 5px rgba(184,134,86,0.16); flex-shrink: 0;
@@ -1635,6 +1652,62 @@
     @media (max-width: 860px) { .np-panels.np-lead-wide { grid-template-columns: 1fr; } }
 
   </style>
+<style id="es-menu-css">
+    /* Spanish menu on the English pages (Manuel, 18 Dec): the Spanish home's pill and panel */
+    #home > #nav { z-index: 5; } /* same fix as the Spanish home: #home > * puts nav and hero on one layer */
+    .lang-menu { position: relative; display: flex; align-items: center; }
+    .lang-pill {
+      height: 36px; display: inline-flex; align-items: center; gap: 8px;
+      padding: 0 12px 0 10px; border-radius: 999px; cursor: pointer;
+      border: 1px solid var(--border); background: rgba(255,255,255,0.38);
+      color: var(--muted); font: inherit; white-space: nowrap;
+      font-size: 13px; font-weight: 600; letter-spacing: 0.04em;
+      transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.1s ease-out;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .lang-pill #langFlagsEs { display: inline-flex; flex-direction: row; gap: 4px; }
+    .lang-pill #langFlagsEs svg { width: 18px; height: 12px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(35,30,26,0.18); }
+    .lang-pill .lp-chev { opacity: .7; transition: transform .28s cubic-bezier(0.2, 0, 0, 1); }
+    .lang-pill .lp-text-short { display: none; }
+    .lang-pill:hover, .lang-menu.open .lang-pill {
+      background: rgba(184,134,86,0.14); border-color: var(--accent); color: var(--accent-strong); }
+    .lang-pill:active { transform: scale(0.96); }
+    .lang-pill:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .lang-menu.open .lp-chev { transform: rotate(180deg); }
+    .lang-panel {
+      position: absolute; right: 0; top: calc(100% + 12px); width: 280px; z-index: 300;
+      background: #fffcf8; border: 1px solid var(--border); border-radius: 14px;
+      box-shadow: 0 24px 56px rgba(83,56,34,0.16), 0 2px 6px rgba(83,56,34,0.06);
+      padding: 16px 10px 10px; text-align: left; transform-origin: top right;
+      opacity: 0; visibility: hidden; transform: translateY(-4px) scale(0.96);
+      transition: opacity .18s cubic-bezier(0.2, 0, 0, 1), transform .24s cubic-bezier(0.2, 0, 0, 1), visibility .24s;
+    }
+    .lang-menu.open .lang-panel { opacity: 1; visibility: visible; transform: none; }
+    .lp-title { display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 600;
+      font-size: 21px; line-height: 1.1; color: var(--text); text-decoration: none;
+      margin: 0 0 6px; padding: 8px 12px 10px; border-radius: 9px; transition: background .15s, color .15s; }
+    .lp-title .lp-arrow { color: var(--accent); transition: transform .2s cubic-bezier(0.2, 0, 0, 1); flex-shrink: 0; }
+    .lp-title:hover, .lp-title:focus-visible { background: var(--accent-soft); color: var(--accent-strong); outline: none; }
+    .lp-title:hover .lp-arrow { transform: translateX(3px); }
+    .lp-links { border-top: 1px solid rgba(110,83,59,0.10); padding-top: 6px; display: grid; grid-template-columns: 1fr; gap: 2px; }
+    .lp-links a { display: block; padding: 8px 12px; border-radius: 9px; font-size: 14px; color: var(--text);
+      text-decoration: none; transition: background .15s, color .15s; }
+    .lp-links a:hover, .lp-links a:focus-visible { background: var(--accent-soft); color: var(--accent-strong); outline: none; }
+    .lp-links a:active { background: rgba(184,134,86,0.2); }
+    .lp-links a[aria-current="page"] { color: var(--accent-strong); font-weight: 600; }
+    @media (max-width: 560px) {
+      .lang-pill { padding: 0 9px 0 8px; gap: 6px; }
+      .lang-pill .lp-text { display: none; }
+      .lang-pill .lp-text-short { display: inline; }
+      .lang-panel { position: fixed; left: 14px; right: 14px; top: 64px; width: auto; max-height: calc(100vh - 84px); overflow-y: auto; }
+      .lp-links a { padding: 10px 12px; font-size: 15px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .lang-panel { transform: none; transition: opacity .15s ease, visibility .15s; }
+      .lang-pill, .lang-pill .lp-chev { transition: none; }
+    }
+  </style>
 </head>
 <body class="is-home">
 
@@ -1677,11 +1750,20 @@
           <span class="sep" aria-hidden="true">·</span>
           <a href="https://www.cpzonandina.org/profesionales/listado-de-colegiados/" target="_blank" rel="noopener noreferrer" title="Colegio de Psicólogos de la Zona Andina — Nº de matrícula 2876">CPZA 2876</a>
         </span>
+        <span class="nav-pages">
+          <a href="/en/about">About</a>
+          <span class="sep" aria-hidden="true">·</span>
+          <a href="/en/contact">Contact</a>
+        </span>
       </div>
       <div class="nav-right">
         <a href="/portal" class="nav-icon-link nav-portal-icon" aria-label="Your Portal" title="Your Portal">
           <span class="nav-icon-letter" aria-hidden="true">P</span>
         </a>
+        <a href="/en/about" class="nav-page-link">About</a>
+        <span class="nav-page-sep" aria-hidden="true">·</span>
+        <a href="/en/contact" class="nav-page-link">Contact</a>
+        <span class="nav-page-sep" aria-hidden="true">·</span>
         <a href="/portal" class="nav-link" id="portalNavLink">Your Portal</a>
         <a href="https://www.instagram.com/psi.ivanwaisman/" target="_blank" rel="noopener noreferrer" class="nav-icon-link nav-ig" aria-label="Instagram @psi.ivanwaisman">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -1690,20 +1772,9 @@
             <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
           </svg>
         </a>
-        <button type="button" class="lang-toggle" id="langToggle" data-next="es" onclick="goSpanish()" aria-label="Cambiar a español" title="Cambiar a español">
-          <span class="lang-flags" id="langFlagsEn" aria-hidden="true" hidden="">
-            <svg viewBox="0 0 60 40" role="img">
-              <clipPath id="ukEdge"><path d="M0 0h60v40H0z"></path></clipPath>
-              <clipPath id="ukDiag"><path d="M30 20h30v20zv20H30zH0V20zV0h30z"></path></clipPath>
-              <g clip-path="url(#ukEdge)">
-                <path d="M0 0h60v40H0z" fill="#012169"></path>
-                <path d="M0 0l60 40m0-40L0 40" stroke="#fff" stroke-width="8"></path>
-                <path d="M0 0l60 40m0-40L0 40" clip-path="url(#ukDiag)" stroke="#c8102e" stroke-width="5"></path>
-                <path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="13"></path>
-                <path d="M30 0v40M0 20h60" stroke="#c8102e" stroke-width="8"></path>
-              </g>
-            </svg>
-          </span>
+        <div class="lang-menu" id="langMenu"><!-- es-menu (Manuel, 18 Dec) -->
+          <button type="button" class="lang-pill" id="langToggle" data-next="es"
+             aria-label="Cambiar a español" title="Cambiar a español" aria-haspopup="true" aria-expanded="false" aria-controls="langPanel">
           <span class="lang-flags" id="langFlagsEs" aria-hidden="true">
             <svg viewBox="0 0 60 40" role="img">
               <path d="M0 0h60v40H0z" fill="#c60b1e"></path>
@@ -1715,7 +1786,23 @@
               <circle cx="30" cy="20" r="4.2" fill="#f6b40e"></circle>
             </svg>
           </span>
-        </button>
+        <span class="lp-text">Español</span><span class="lp-text-short">ES</span><svg class="lp-chev" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="lang-panel" id="langPanel">
+            <a class="lp-title" href="/" hreflang="es" data-lang="es">Therapy in Spanish <svg class="lp-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <div class="lp-links">
+              <a href="/en" hreflang="en">English home page</a>
+              <a href="/en/online-therapy" hreflang="en">Online therapy</a>
+              <a href="/en/therapy-for-expats" hreflang="en">Therapy for expats</a>
+              <a href="/en/english-speaking-therapist-spain" hreflang="en">Therapy in English across Spain</a>
+              <a href="/en/anxiety-therapy" hreflang="en">Anxiety</a>
+              <a href="/en/self-esteem-therapy" hreflang="en">Self-esteem and perfectionism</a>
+              <a href="/en/overthinking-therapy-expats" hreflang="en">Overthinking</a>
+              <a href="/en/loneliness-therapy-expats" hreflang="en">Loneliness and homesickness</a>
+              <a href="/en/procrastination-therapy-expats" hreflang="en" aria-current="page">Procrastination</a>
+              <a href="/en/act-therapy-expats" hreflang="en">ACT therapy</a>
+            </div>
+          </div>
+        </div>
       </div>
     </nav>
 
@@ -1737,9 +1824,9 @@
         <img class="hero-portrait" src="/media/ivan-portrait-chat-inner-circle-tight.png" alt="Portrait of Iván Waisman" width="465" height="465" loading="eager" fetchpriority="high" decoding="async">
       </div>
       <div class="hero-intro hero-intro-card" id="heroIntro">
-        <p>Hi! I'm Iván, a registered psychologist (COP-CAT 36779), and I work online, in English or Spanish, with expats in Barcelona and around Spain.</p>
-        <p>I work with students and young adults struggling with procrastination, motivation, study habits or disorganisation, and with people for whom putting things off comes together with perfectionism and self-esteem.</p>
-        <p>Below I share why we put things off, what it costs us and how I work on it together with the people who come to me, and if it speaks to you, feel free to book a first short meeting at no cost. My priority is to help you!</p>
+        <p>Putting things off can be about much more than time management. I work with students and young adults struggling with procrastination, motivation, study habits or disorganisation, and with people for whom putting things off comes together with perfectionism and self-esteem.</p>
+        <p>I'm Iván, a registered psychologist (COP-CAT 36779), and I work on this online, in English or Spanish, with students and expats in Barcelona and around Spain.</p>
+        <p>Below I share why we put things off, what it costs us and how I work on it together with the people who come to me, and if it speaks to you, feel free to book a first short meeting at no cost.</p>
       </div>
       <div class="hero-actions">
         <a href="/intake" class="btn-primary">
@@ -2068,4 +2155,22 @@
     })();
   </script>
 
+<script id="es-menu-js">
+    /* Spanish menu on the English pages (Manuel, 18 Dec): the pill opens and closes the panel; links are plain <a href>. */
+    (function () {
+      var menu = document.getElementById('langMenu');
+      var btn = document.getElementById('langToggle');
+      if (!menu || !btn || !menu.querySelector('.lang-panel')) return;
+      function set(open) { menu.classList.toggle('open', open); btn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+      btn.addEventListener('click', function (ev) { ev.stopPropagation(); set(!menu.classList.contains('open')); });
+      menu.querySelectorAll('.lang-panel a').forEach(function (a) {
+        a.addEventListener('click', function () {
+          try { localStorage.setItem('psi_lang', a.getAttribute('data-lang') === 'es' ? 'es' : 'en'); } catch (e) {}
+          set(false);
+        });
+      });
+      document.addEventListener('click', function (ev) { if (menu.classList.contains('open') && !menu.contains(ev.target)) set(false); });
+      document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && menu.classList.contains('open')) { set(false); btn.focus(); } });
+    })();
+  </script>
 </body></html>
