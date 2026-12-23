@@ -25,6 +25,8 @@
     { "source": "/en/act-therapy-expats", "destination": "/act-therapy-expats-en.html" },
     { "source": "/en/loneliness-therapy-expats", "destination": "/loneliness-therapy-expats-en.html" },
     { "source": "/en/overthinking-therapy-expats", "destination": "/overthinking-therapy-expats-en.html" },
-    { "source": "/en/procrastination-therapy-expats", "destination": "/procrastination-therapy-expats-en.html" }
+    { "source": "/en/procrastination-therapy-expats", "destination": "/procrastination-therapy-expats-en.html" },
+    { "source": "/en/about", "destination": "/about-en.html" },
+    { "source": "/en/contact", "destination": "/contact-en.html" }
   ]
 }

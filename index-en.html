@@ -489,6 +489,23 @@
     .nav-licencias a:hover,
     .nav-licencias a:focus-visible { color: var(--text); border-bottom-color: currentColor; }
     .nav-licencias .sep { opacity: 0.45; }
+    /* About and Contact (16 Dec 2026, Manuel): on the right beside Your Portal, in its style; on phones under his name */
+    .nav-page-link { font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: 0.04em;
+      text-decoration: none; padding: 7px 10px; border-radius: 8px; white-space: nowrap;
+      transition: color 0.18s, background 0.18s; }
+    .nav-page-link:hover, .nav-page-link:focus-visible { color: var(--text); background: rgba(255,255,255,0.48); }
+    .nav-page-link[aria-current="page"] { color: var(--text); }
+    .nav-page-sep { color: var(--muted); opacity: 0.45; font-size: 13px; margin: 0 -4px; }
+    .nav-pages { display: none; }
+    @media (max-width: 560px) {
+      .nav-page-link, .nav-page-sep { display: none; }
+      .nav-brand { flex-direction: column; align-items: flex-start; gap: 3px; flex-shrink: 1; min-width: 0; }
+      .nav-pages { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; letter-spacing: 0.04em; font-weight: 600; color: var(--text); }
+      .nav-pages .sep { opacity: 0.45; color: var(--muted); }
+      .nav-pages a { color: inherit; text-decoration: none; border-bottom: 1px solid transparent; }
+      .nav-pages a[aria-current="page"] { border-bottom-color: currentColor; }
+    }
+    /* end About and Contact */
     .nav-dot {
       width: 9px; height: 9px; border-radius: 50%;
       background: var(--accent); box-shadow: 0 0 0 5px rgba(184,134,86,0.16); flex-shrink: 0;
@@ -1801,11 +1818,20 @@
           <a href="https://www.cpzonandina.org/profesionales/listado-de-colegiados/" target="_blank" rel="noopener noreferrer" title="Colegio de Psicólogos de la Zona Andina — Nº de matrícula 2876">CPZA 2876</a>
 <!-- credenciales:matriculas-nav:end -->
         </span>
+        <span class="nav-pages">
+          <a href="/en/about">About</a>
+          <span class="sep" aria-hidden="true">·</span>
+          <a href="/en/contact">Contact</a>
+        </span>
       </div>
       <div class="nav-right">
         <a href="/portal" class="nav-icon-link nav-portal-icon" aria-label="Your Portal" title="Your Portal">
           <span class="nav-icon-letter" aria-hidden="true">P</span>
         </a>
+        <a href="/en/about" class="nav-page-link">About</a>
+        <span class="nav-page-sep" aria-hidden="true">·</span>
+        <a href="/en/contact" class="nav-page-link">Contact</a>
+        <span class="nav-page-sep" aria-hidden="true">·</span>
         <a href="/portal" class="nav-link" id="portalNavLink">Your Portal</a>
         <a href="https://www.instagram.com/psi.ivanwaisman/" target="_blank" rel="noopener noreferrer" class="nav-icon-link nav-ig" aria-label="Instagram @psi.ivanwaisman">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
