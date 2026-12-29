@@ -2200,4 +2200,13 @@
       document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && menu.classList.contains('open')) { set(false); btn.focus(); } });
     })();
   </script>
+<script id="booking-clicks-js">
+    /* Booking clicks: same event as on the home pages, only once the visitor has accepted cookies. */
+    document.querySelectorAll('a[href="/intake"]').forEach(function (a) {
+      a.addEventListener('click', function () {
+        if (!window.__gaCargado || window.decisionCookies() !== 'aceptado') return;
+        gtag('event', 'click_pedir_turno', { location: a.closest('#nav') ? 'nav' : a.closest('.hero') ? 'hero' : 'end' });
+      });
+    });
+  </script>
 </body></html>
